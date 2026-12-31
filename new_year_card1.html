@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3b2e">
+<title>Новогодняя открытка</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e7bd62' stroke='%238b4e2f' stroke-width='2' d='M32 3 39 23 60 23 43 36 49 58 32 45 15 58 21 36 4 23 25 23Z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Curely;src:url("Curely.ttf") format("truetype");font-display:swap}
+@font-face{font-family:TMVinograd;src:url("TM-Vinograd.ttf") format("truetype");font-display:swap}
+:root{
+ --pine:#1f3b2e;--wine:#7a1f2b;--cream:#f2e4d1;--copper:#8b4e2f;
+ --red:#7e2625;--dark:#3c1b0f;--sage:#868859;--gold:#e7bd62;
+ --paper:#f4e8d7;--ink:#3c1b0f;--page-w:min(88vw,520px);--page-h:min(72svh,720px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;overflow-x:hidden}
+body{min-height:100svh;background:var(--pine);color:var(--cream);font-family:TMVinograd,Georgia,serif}
+button{font:inherit}
+#bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;background:linear-gradient(140deg,#1f3b2e,#3c1b0f)}
+.video-overlay{position:fixed;inset:0;z-index:-2;background:linear-gradient(120deg,rgba(17,34,25,.82),rgba(36,16,15,.74))}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#f2e4d1 4px,transparent 5px),repeating-linear-gradient(90deg,transparent 0 5px,#3c1b0f 6px,transparent 7px);mix-blend-mode:soft-light}
+#splash{position:fixed;inset:0;z-index:100;background:#101b16;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity 1.25s ease,visibility 1.25s ease}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-title{font-family:Curely,Georgia,serif;font-size:clamp(2rem,7vw,5.5rem);letter-spacing:.045em;text-shadow:0 3px 0 #0005,0 0 28px #e7bd6230;padding:24px}
+.splash-title span:nth-child(6n+1){color:#e7bd62}.splash-title span:nth-child(6n+2){color:#f2e4d1}.splash-title span:nth-child(6n+3){color:#c77a59}.splash-title span:nth-child(6n+4){color:#a7aa77}.splash-title span:nth-child(6n+5){color:#d88783}.splash-title span:nth-child(6n){color:#d9bd8d}
+main{min-height:100svh;padding:30px 14px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;position:relative}
+.garland{position:fixed;z-index:30;top:0;left:0;right:0;height:24px;pointer-events:none;display:flex;justify-content:space-around;border-top:1px solid #f2e4d166}
+.bulb{width:7px;height:10px;border-radius:45% 45% 50% 50%;margin-top:5px;background:#e7bd62;box-shadow:0 0 8px 3px #e7bd6277;animation:glow 2.3s ease-in-out infinite alternate}
+.bulb:nth-child(3n){background:#d88783;box-shadow:0 0 8px 3px #d8878377;animation-delay:.7s}
+.bulb:nth-child(2n){background:#d6d7a1;box-shadow:0 0 8px 3px #d6d7a177;animation-delay:1.2s}
+@keyframes glow{to{opacity:.52;filter:brightness(.75)}}
+.book-wrap{width:min(94vw,1040px);height:var(--page-h);display:flex;align-items:center;justify-content:center;perspective:1800px;position:relative}
+.book{width:var(--page-w);height:100%;position:relative;transform-style:preserve-3d;filter:drop-shadow(0 18px 26px #0007)}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.42s cubic-bezier(.2,.76,.18,1);border-radius:3px 8px 8px 3px}
+.leaf.turning{will-change:transform}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;border:1px solid #8b4e2f44;border-radius:3px 8px 8px 3px;background:var(--paper);color:var(--ink);box-shadow:inset 7px 0 13px #3c1b0f12,inset 0 0 0 5px #fff3}
+.face:after{content:"";position:absolute;inset:9px;border:1px solid #8b4e2f33;pointer-events:none}
+.face.back{transform:rotateY(180deg);border-radius:8px 3px 3px 8px}
+.face img.page-image{display:block;width:100%;height:100%;object-fit:contain;background:var(--paper)}
+.cover{height:100%;padding:10%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;background:radial-gradient(ellipse at center,#315340 0%,#1f3b2e 66%,#172b21 100%);color:var(--cream);isolation:isolate}
+.cover:before{content:"";position:absolute;inset:18px;border:1px solid #e7bd6280;outline:1px solid #e7bd6233;outline-offset:5px;pointer-events:none}
+.cover:after{content:"✦  ❧  ✦";position:absolute;bottom:7%;font-size:clamp(14px,2vw,22px);letter-spacing:.5em;color:var(--gold)}
+.cover h1{font-family:Curely,Georgia,serif;font-size:clamp(2rem,5vw,4.3rem);font-weight:normal;line-height:1.05;margin:0 0 16px;color:#f5e8d4;text-shadow:0 2px #3c1b0f}
+.cover p{font-size:clamp(.95rem,1.8vw,1.25rem);line-height:1.5;max-width:28ch;margin:0;color:#ead7bd}
+.cover-photo{width:min(74%,290px);height:clamp(100px,25vh,230px);object-fit:cover;border:5px solid #f2e4d1;outline:1px solid #e7bd62;box-shadow:0 7px 20px #0005;margin:0 0 22px;background:#8b4e2f}
+.cover-photo[hidden]{display:none}
+.photo-placeholder{width:min(74%,290px);height:clamp(100px,25vh,230px);margin:0 0 22px;border:1px dashed #e7bd62a8;background:linear-gradient(135deg,#f2e4d11c,#8b4e2f55);display:grid;place-items:center;color:#e8d4b8;font:13px/1.5 system-ui,sans-serif}
+.cover-photo:not([hidden])+.photo-placeholder{display:none}
+.back-cover{background:radial-gradient(ellipse at center,#7a1f2b,#3c1b0f)}
+.paper-page{height:100%;padding:10%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(1.05rem,2vw,1.5rem);line-height:1.7;background:radial-gradient(ellipse at center,#fff9f0,var(--paper))}
+.placeholder{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:30px;color:#73533f;background:linear-gradient(135deg,#f8efdf,#e9d8c2);font:15px/1.6 system-ui,sans-serif}
+.letter-page{height:100%;padding:clamp(22px,5.5%,42px);display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at center,#fffaf1,#ead9c5);color:#3c1b0f;position:relative}
+.letter-page h2{flex:none;font-family:Curely,Georgia,serif;font-size:clamp(1.7rem,4vw,2.7rem);font-weight:normal;color:var(--wine);margin:0 0 12px;text-align:center}
+.letter-scroll{width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:2px 5px 16px;scrollbar-color:#a47b5a transparent;scrollbar-width:thin}
+.letter-copy{font-family:TMVinograd,"Segoe Print","Bradley Hand",cursive;font-size:clamp(1rem,1.8vw,1.23rem);line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;text-align:left;letter-spacing:.005em}
+.letter-copy:after{content:"";display:inline-block;width:2px;height:1em;background:#7a1f2b;margin-left:2px;vertical-align:-.12em;animation:caret .75s steps(1) infinite}
+.letter-copy.finished:after{display:none}
+@keyframes caret{50%{opacity:0}}
+.player-page{height:100%;padding:9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#fff9f0,#ead9c5)}
+.player-page h2{font-family:Curely,Georgia,serif;font-size:clamp(1.7rem,4vw,3rem);font-weight:normal;margin:0 0 10px;color:var(--wine)}
+.player-page p{font-size:clamp(.95rem,1.7vw,1.15rem);line-height:1.5;color:#69452f;max-width:28ch}
+.player-icon{font-size:38px;color:var(--copper);margin:5px}
+.play-toggle{width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;background:var(--wine);color:#fff3dc;display:grid;place-items:center;font:26px system-ui;cursor:pointer;box-shadow:0 4px 14px #3c1b0f35;transition:transform .2s,background .2s}
+.play-toggle:hover{background:#5e1922;transform:scale(1.04)}
+.play-toggle:focus-visible,.nav-button:focus-visible,.sparkler-button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.track{width:min(100%,300px);height:5px;border-radius:0;background:#c9b39a;margin:18px 0 8px;overflow:hidden}
+.track-fill{height:100%;width:0;background:var(--wine)}
+.time{font:12px system-ui,sans-serif;color:#765a46}
+.nav{display:flex;align-items:center;gap:18px}
+.nav-button{width:42px;height:42px;border:1px solid #e7bd6280;background:#1f3b2eaa;color:#f2e4d1;border-radius:2px;display:grid;place-items:center;font:25px/1 system-ui;cursor:pointer}
+.nav-button:hover{background:#7a1f2b}
+.nav-button:disabled{opacity:.3;cursor:default}
+.counter{min-width:94px;text-align:center;color:#f2e4d1;font:12px system-ui,sans-serif}
+.sparkler-area{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:9px}
+.sparkler-button{border:1px solid #e7bd62aa;border-radius:2px;background:#1f3b2edc;color:#f2e4d1;padding:9px 12px;font:13px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px #0004}
+#spark-canvas{position:fixed;inset:0;z-index:24;pointer-events:none}
+@media(max-width:600px){:root{--page-w:min(88vw,480px);--page-h:min(68svh,650px)}main{padding-top:42px;padding-bottom:72px}.sparkler-area{bottom:max(12px,env(safe-area-inset-bottom))}.cover:before{inset:13px}}
+@media(orientation:landscape) and (max-width:900px){:root{--page-h:min(76svh,560px);--page-w:min(54vw,470px)}main{padding-top:36px;padding-bottom:16px}.sparkler-area{bottom:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#bg-video{display:none}}
+</style>
+</head>
+<body>
+<!-- Положите рядом с HTML файлы bg-video.mp4, bg-music.mp3, song.mp3, page-flip.mp3 и cover-photo.jpg. -->
+<video id="bg-video" autoplay muted loop playsinline aria-hidden="true"><source src="bg-video.mp4" type="video/mp4"></video>
+<div class="video-overlay" aria-hidden="true"></div>
+<div id="splash" aria-label="С Новым годом"><div class="splash-title" id="splash-title"></div></div>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<canvas id="spark-canvas" aria-hidden="true"></canvas>
+<main>
+ <div class="book-wrap"><div class="book" id="book" aria-label="Новогодняя открытка"></div></div>
+ <nav class="nav" aria-label="Навигация по открытке">
+  <button class="nav-button" id="prev" type="button" aria-label="Предыдущая страница" title="Назад">‹</button>
+  <span class="counter" id="counter" aria-live="polite">Обложка</span>
+  <button class="nav-button" id="next" type="button" aria-label="Следующая страница" title="Вперёд">›</button>
+ </nav>
+</main>
+<div class="sparkler-area"><button class="sparkler-button" id="sparkler" type="button" aria-label="Попробуй">✦ Зажги искорку</button></div>
+<audio id="bg-music" src="bg-music.mp3" loop preload="none"></audio>
+<audio id="flip-sound" src="page-flip.mp3" preload="auto"></audio>
+<audio id="song" src="song.mp3" preload="metadata"></audio>
+<script>
+/* ===================== НАСТРОЙКИ ОТКРЫТКИ =====================
+   Для замены контента меняйте только этот объект и имена файлов.
+   Изображения страниц: PNG/JPG рядом с HTML.
+   Шрифты (если есть): Curely.ttf и TM-Vinograd.ttf рядом с HTML.
+================================================================ */
+const CONFIG = {
+  files: {
+    coverPhoto: "cover-photo.jpg",
+    backgroundVideo: "bg-video.mp4",
+    backgroundMusic: "bg-music.mp3",
+    song: "song.mp3",
+    pageFlip: "page-flip.mp3"
+  },
+  cover: {
+    title: "С Новым годом!",
+    subtitle: "Пусть в новом году будет больше тепла и счастливых мгновений",
+    backTitle: "Тьмок",
+    backText: "Пусть всё самое хорошее обязательно сбудется."
+  },
+  letterText: "С Новым годом, милая.\n\nЭто уже наш второй год вместе, представляешь? И за этот год много чего случилось, а в следующий будет еще больше разных событий. Но я рада, что все наши трудности и радости, будь то что-то личное или наше общее, мы проходим вместе.\n\nЯ думаю, что мы очень устали за уже прошлый год, и я надеюсь, что наступивший будет хоть капельку легче в первую очередь для тебя.\n\nТы многое умеешь, пробовала себя в разных сферах, но я знаю, что в твою голову частенько закрадываются мысли о том, что ты проклята неудачей или что-то в этом роде, но я хочу, чтобы ты знала, что это не так. Я могу много раз так говорить, и будет приятно, если ты сама это поймешь. Для меня ты очень упертая, но это скорее плюс и очень поможет тебе преуспеть. Так же ты много трудишься, если правда что-то хочешь, однако мне жаль, что не всегда все получается. Мне радостно видеть тебя в приподнятом расположении духа, даже когда случаются неприятности. Нет, тебе не нужно всегда быть с улыбкой на лице, но эта твоя черта — отпускать, наверное. Пусть даже и на время. Но это одно из того, что я люблю в тебе.\n\nЕще твой юмор. В наших разговорах ты стала говорить, что «пора бы мне закрыть рот», но мне нравится, как ты шутишь, издаешь какие-то звуки или поешь, пусть даже для себя. Это часть тебя, и знай, что мне она нравится.\n\nМне стоит извиниться за то, если где-то я неосознанно заставляю тебя замолчать. Из последнего: мне жаль, что ты перестала делиться со мной своими переживаниями насчет любимой тобой игры. Но мне хочется, чтобы ты знала, что ты можешь продолжать, если тебе хочется об этом рассказывать. Это касается не только этой темы, но ты можешь рассказывать мне всякие мелочи из своей жизни, как прошел день или что произошло интересного. Мне всегда приятно слушать такое.\n\nЕсли что, ты также можешь пожаловаться мне на любую мелочь. Я бы хотела, чтобы мы оставались близкими людьми друг для друга, даже если иногда случаются неприятности и разлад между нами.\n\nЕще хотелось бы, чтобы ты перестала меня стесняться во всем. Я понимаю, что после моих слов ты не сделаешь этого сию секунду. Но я помню, что ты говорила мне, что стесняешься со мной разговорить о чем-то или еще что-то… Я не обвиняю тебя в этом и понимаю, но прошу быть со мной максимально искренней.\n\nЯ знаю, что уже говорила какие-то слова, но ведь ничего не меняется. Ты так же красива, так же опытна в разных направлениях и хороша как собеседник.\n\nСпасибо тебе за этот год вместе. В нем были и радости, и печали, но мы были вместе. И в следующем году я тебя отпускать не собираюсь, и, надеюсь, что ты тоже.\n\nЯ все еще удивляюсь, как такое спонтанное знакомство смогло перерасти в наши нынешние отношения. Это приятно осознавать.\n\nЕще раз спасибо тебе за то, что ты есть. Особенно за то, что ты есть в моей жизни.\n\nПысы: я понимаю, что ты немного овощ, но надеюсь, что этот Новый год ты проведешь в уюте и без никакого негатива.",
+  pages: [
+    { image: "page-01.png", caption: "Тёплые воспоминания", alt: "Новогодняя иллюстрация на первой странице" },
+    { image: "page-02.png", caption: "Самые светлые моменты", alt: "Новогодняя иллюстрация на второй странице" },
+    { type: "letter", caption: "Для тебя" },
+    { type: "player", caption: "Немного новогодней музыки", text: "джингл белс джингл белс" }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const book = $("book"), counter = $("counter"), prev = $("prev"), next = $("next");
+const bgMusic = $("bg-music"), flipSound = $("flip-sound"), song = $("song");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let leaves = [], current = 0, busy = false, touchX = 0, bgMusicAllowed = false, letterCopy = null, letterStarted = false;
+
+$("bg-video").querySelector("source").src = CONFIG.files.backgroundVideo;
+bgMusic.src = CONFIG.files.backgroundMusic;
+flipSound.src = CONFIG.files.pageFlip;
+song.src = CONFIG.files.song;
+
+function textElement(tag, className, value) {
+ const el = document.createElement(tag); if(className) el.className = className; el.textContent = value || ""; return el;
+}
+function makeCover(isBack=false) {
+ const node = document.createElement("section"); node.className = "cover" + (isBack ? " back-cover" : "");
+ if(!isBack){
+  const photo = document.createElement("img"); photo.className = "cover-photo"; photo.src = CONFIG.files.coverPhoto;
+  photo.alt = "Фотография на обложке"; photo.onerror = () => { photo.hidden = true; };
+  const placeholder = textElement("div","photo-placeholder","Место для фотографии\\ncover-photo.jpg");
+  node.append(photo, placeholder);
+  node.append(textElement("h1","",CONFIG.cover.title),textElement("p","",CONFIG.cover.subtitle));
+ } else {
+  node.append(textElement("h1","",CONFIG.cover.backTitle),textElement("p","",CONFIG.cover.backText));
+ }
+ return node;
+}
+function makePage(page, index) {
+ if(page.type === "letter"){
+  const node=document.createElement("section");node.className="letter-page";
+  node.append(textElement("h2","","💗"));
+  const scroll=document.createElement("div");scroll.className="letter-scroll";
+  const copy=textElement("p","letter-copy","");copy.dataset.fullText=CONFIG.letterText;
+  scroll.append(copy);node.append(scroll);letterCopy=copy;return node;
+ }
+ if(page.type === "player"){
+  const node = document.createElement("section"); node.className = "player-page";
+  node.append(textElement("h2","",page.caption || "Наша песня"),textElement("div","player-icon","♪"),textElement("p","",page.text || "Музыка для тебя"));
+  const button = textElement("button","play-toggle","▶"); button.type="button"; button.setAttribute("aria-label","Воспроизвести песню");
+  const track = document.createElement("div"); track.className="track"; track.setAttribute("aria-hidden","true");
+  const fill = document.createElement("div"); fill.className="track-fill"; track.append(fill);
+  const time = textElement("div","time","0:00 / 0:00");
+  button.addEventListener("click", async () => {
+   if(!song.paused){song.pause();button.textContent="▶";button.setAttribute("aria-label","Воспроизвести песню");return;}
+   bgMusic.pause();
+   try{await song.play();button.textContent="Ⅱ";button.setAttribute("aria-label","Остановить песню");}
+   catch(e){button.textContent="▶";button.setAttribute("aria-label","Воспроизвести песню");}
+  });
+  song.addEventListener("play",()=>{button.textContent="Ⅱ";button.setAttribute("aria-label","Остановить песню");});
+  song.addEventListener("pause",()=>{button.textContent="▶";button.setAttribute("aria-label","Воспроизвести песню");});
+  song.addEventListener("timeupdate",()=>{
+   const duration=Number.isFinite(song.duration)?song.duration:0;
+   fill.style.width=duration?`${song.currentTime/duration*100}%`:"0%";
+   time.textContent=`${fmt(song.currentTime)} / ${fmt(duration)}`;
+  });
+  song.addEventListener("ended",()=>{button.textContent="▶";button.setAttribute("aria-label","Воспроизвести песню");});
+  node.append(button,track,time); return node;
+ }
+ const img=document.createElement("img"); img.className="page-image"; img.src=page.image; img.alt=page.alt || page.caption || `Страница ${index+1}`; img.loading="lazy";
+ img.onerror=()=>{const ph=textElement("div","placeholder",`Добавьте изображение ${page.image}`);img.replaceWith(ph);};
+ return img;
+}
+function makeLeaf(frontContent, backContent, index){
+ const leaf=document.createElement("div");leaf.className="leaf";leaf.style.zIndex=String(100-index);
+ const frontFace=document.createElement("div");frontFace.className="face front";frontFace.append(frontContent);
+ const backFace=document.createElement("div");backFace.className="face back";backFace.append(backContent);
+ leaf.append(frontFace,backFace);book.append(leaf);return leaf;
+}
+function build(){
+ const content=[makeCover(false),...CONFIG.pages.map(makePage),makeCover(true)];
+ for(let i=0;i<content.length-1;i++) leaves.push(makeLeaf(content[i],content[i+1],i));
+ update();
+}
+function startLetterTyping(){
+ if(!letterCopy || letterStarted)return;
+ letterStarted=true;
+ const full=letterCopy.dataset.fullText||"";let position=0;
+ const step=()=>{position=Math.min(full.length,position+5);letterCopy.textContent=full.slice(0,position);if(position<full.length)setTimeout(step,7);else letterCopy.classList.add("finished");};
+ step();
+}
+function update(){
+ if(current===3)startLetterTyping();
+ leaves.forEach((leaf,i)=>{leaf.classList.toggle("flipped",i<current);leaf.style.zIndex=String(i<current?i+1:100-i);});
+ prev.disabled=current===0;next.disabled=current>=leaves.length;
+ counter.textContent=current===0?"Обложка":current>=leaves.length?"Задняя обложка":`Страница ${current+1} из ${leaves.length}`;
+}
+function fmt(s){if(!Number.isFinite(s))return"0:00";return`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;}
+function turn(direction){
+ if(busy)return;
+ const target=Math.max(0,Math.min(leaves.length,current+direction));if(target===current)return;
+ busy=true;const leaf=leaves[direction>0?current:target];leaf.classList.add("turning");
+ flipSound.currentTime=0;flipSound.play().catch(()=>{});
+ current=target;update();
+ const finish=()=>{leaf.classList.remove("turning");busy=false;};
+ if(reduceMotion){finish();}else setTimeout(finish,1440);
+}
+prev.addEventListener("click",()=>turn(-1));next.addEventListener("click",()=>turn(1));
+document.addEventListener("keydown",e=>{
+ if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+ if(e.key==="ArrowRight"){e.preventDefault();turn(1);}
+ if(e.key==="ArrowLeft"){e.preventDefault();turn(-1);}
+});
+const wrap=document.querySelector(".book-wrap");
+wrap.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;},{passive:true});
+wrap.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)turn(dx<0?1:-1);},{passive:true});
+
+/* Фоновая музыка запускается только после первого действия: это ограничение браузеров. */
+function startAmbient(){
+ if(bgMusicAllowed || !bgMusic.paused)return;
+ bgMusicAllowed=true;bgMusic.volume=.28;bgMusic.play().catch(()=>{});
+}
+document.addEventListener("pointerdown",startAmbient,{once:true});
+song.addEventListener("play",()=>bgMusic.pause());
+
+/* Бенгальский огонь: лёгкая canvas-анимация, активная только после нажатия. */
+const canvas=$("spark-canvas"),ctx=canvas.getContext("2d");let particles=[],sparkOn=false,raf=0,life=0;
+function resizeCanvas(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}
+addEventListener("resize",resizeCanvas);resizeCanvas();
+function ignite(){
+ sparkOn=true;life=reduceMotion?30:220;particles=[];
+ const originX=innerWidth-90,originY=innerHeight-90;
+ for(let i=0;i<(reduceMotion?12:70);i++){
+  const a=Math.random()*Math.PI*2,s=1+Math.random()*4;
+  particles.push({x:originX,y:originY,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,age:0,max:25+Math.random()*35,size:1+Math.random()*2.2});
+ }
+ if(!raf)raf=requestAnimationFrame(drawSparks);
+}
+function drawSparks(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ if(sparkOn&&life>0){
+  const ox=innerWidth-90,oy=innerHeight-90;
+  if(!reduceMotion&&Math.random()<.85)particles.push({x:ox,y:oy,vx:(Math.random()-.5)*5,vy:-Math.random()*5-1,age:0,max:18+Math.random()*28,size:.8+Math.random()*2});
+  ctx.save();ctx.globalCompositeOperation="lighter";
+  ctx.shadowBlur=18;ctx.shadowColor="#ffc65b";ctx.fillStyle="#ffe5a0";ctx.beginPath();ctx.arc(ox,oy,4+Math.random()*2,0,Math.PI*2);ctx.fill();
+  for(const p of particles){
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.075;p.vx*=.985;p.age++;
+   ctx.globalAlpha=Math.max(0,1-p.age/p.max);ctx.fillStyle=p.age%3===0?"#fff1c4":p.age%2===0?"#e7bd62":"#e58b48";
+   ctx.shadowBlur=10;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();particles=particles.filter(p=>p.age<p.max);life--;
+ }else{sparkOn=false;particles=[];}
+ if(sparkOn||particles.length){raf=requestAnimationFrame(drawSparks);}else{ctx.clearRect(0,0,innerWidth,innerHeight);raf=0;}
+}
+$("sparkler").addEventListener("click",ignite);
+
+const title="С НОВЫМ ГОДОМ!";
+$("splash-title").innerHTML=Array.from(title).map(ch=>ch===" "?"&nbsp;":`<span>${ch}</span>`).join("");
+build();
+setTimeout(()=>$("splash").classList.add("hide"),2800);
+</script>
+</body>
+</html>
